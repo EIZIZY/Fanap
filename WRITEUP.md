@@ -21,7 +21,7 @@ Full inventory in `MISLEADING_RULES_AND_TRAPS.md`:
 
 ## 4. What We Cut & Why
 - **Outbound sending:** Out of scope; approve copies edited text.
-- **Database/auth:** Stateless upload + in-memory validated draft cache keeps `docker compose up` zero-config.
+- **Database/auth:** Stateless upload + in-memory validated draft cache keeps `docker compose up --build` (`http://localhost:5173`) zero-config: `env_file` is optional (`required: false`), so reviewers can run with no LLM key (deterministic fallback + graceful `blocked: true` drafts) or supply their own `LLM_BASE_URL`, `LLM_API_KEY`, and `LLM_MODEL` via `.env` or shell env.
 - **Second LLM verifier:** Avoided 2× RPM burn via deterministic validation.
 - **Virtualized table:** 200-row load-more keeps UI/QA simple.
 
@@ -38,4 +38,5 @@ Benchmarked live `gemini-3.5-flash-lite` (`LLM_BATCH_SIZE=60`, `11 RPM`) on all 
 ## 7. How We Made AI-Written Replies Safe for Sara
 - **Isolation:** Untrusted `subject`/`body` stay in `user` role inside escaped `<customer_message>` tags; `system` prompt forbids URLs, money/refunds/compensation, and dates/timeframes.
 - **Fail-closed validator (`drafts.py:validate_draft`):** Normalizes Persian/Arabic digits, Yeh/Kaf, ZWNJ; deterministically blocks URLs/domains, injection echoes, currencies/amounts/discounts, EN/FA refund/compensation promises, dates/timeframes, and wrong language (`fa`/`en`).
-- **API, UI & browser defense:** Errors/timeouts/unavailable LLM return HTTP `200` with `blocked: true, draft: ""` (uncached); UI hides `draft-text`/`draft-approve`, shows `draft-warning`. Strictly on-demand, 11 RPM cap, never auto-sent, React text nodes + strict nginx CSP (`script-src 'self'`).
+- **API, UI & browser defense:** Errors/timeouts/unavailable LLM return HTTP `200` with `blocked: true, draft: ""` (uncached, no canned template fallback); UI hides `draft-text`/`draft-approve`, shows `draft-warning`. Strictly on-demand, 11 RPM cap, never auto-sent, React text nodes + strict nginx CSP (`script-src 'self'`).
+- **Safety vs. specificity tradeoff (next step):** Because `drafts.py` uses `temperature=0.2`, passes only `subject`/`body`, enforces strict negative rules, and instructs a single empathetic-acknowledgment structure, live `gemini-3.5-flash-lite` replies stay deliberately conservative and similar across tickets. Next, we would raise `temperature` slightly (`~0.4–0.5`), pass `order_ref`/`category`/`channel`, and prompt for safe, issue-specific next steps (e.g. immediate safety advice for swollen batteries, asking for a payment ref or packaging photo) while keeping `validate_draft()` strictly fail-closed.

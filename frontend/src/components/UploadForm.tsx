@@ -87,9 +87,6 @@ export default function UploadForm({
           <h1 id="empty-title" className="empty-title">
             پشتیبانی بازارچه
           </h1>
-          <p className="empty-subtitle">
-            خروجی روزانه پیام‌های مشتریان (CSV) را برای اولویت‌بندی و پایش مهلت ۲ ساعته بارگذاری کنید.
-          </p>
         </div>
 
         <form className="empty-form" onSubmit={submit}>

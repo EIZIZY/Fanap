@@ -480,10 +480,6 @@ export default function AttentionList({ items, resetKey, onNotify }: Props) {
                         />
 
                         <div className="composer-foot">
-                          <span className="composer-note">
-                            بدون وعده مالی یا زمانی · ارسال خودکار انجام نمی‌شود
-                          </span>
-
                           <div className="composer-actions">
                             <span
                               role="status"
