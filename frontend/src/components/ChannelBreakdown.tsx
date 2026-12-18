@@ -20,31 +20,25 @@ export default function ChannelBreakdown({ messages }: Props) {
     return { entries: sorted, total: uniqueCount };
   }, [messages]);
 
-  return (
-    <>
-      {entries.length > 0 && (
-        <section className="rail-section rail-divider" aria-label="کانال‌های ورودی">
-          <div className="rail-head">
-            <h2 className="rail-title">کانال‌ها</h2>
-            <span className="rail-note">یکتا</span>
-          </div>
-          <div className="channel-list">
-            {entries.map(([channel, count]) => (
-              <div key={channel} className="channel-row">
-                <span className="channel-name">{formatChannel(channel)}</span>
-                <span className="cat-nums">
-                  <span className="cat-count">{count.toLocaleString('en-US')}</span>
-                  <span className="cat-pct">{formatPercent(count, total)}</span>
-                </span>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+  if (entries.length === 0) return null;
 
-      <p className="rail-footnote">
-        ساعات کاری: شنبه تا چهارشنبه ۰۹:۰۰–۱۷:۰۰ تهران · ۲۶ تعطیل رسمی ۱۴۰۵ لحاظ می‌شود.
-      </p>
-    </>
+  return (
+    <section className="rail-section rail-divider" aria-label="کانال‌های ورودی">
+      <div className="rail-head">
+        <h2 className="rail-title">کانال‌ها</h2>
+        <span className="rail-note">یکتا</span>
+      </div>
+      <div className="channel-list">
+        {entries.map(([channel, count]) => (
+          <div key={channel} className="channel-row">
+            <span className="channel-name">{formatChannel(channel)}</span>
+            <span className="cat-nums">
+              <span className="cat-count">{count.toLocaleString('en-US')}</span>
+              <span className="cat-pct">{formatPercent(count, total)}</span>
+            </span>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
