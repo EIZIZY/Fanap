@@ -16,8 +16,12 @@ does not work.",,low
 
 @pytest.fixture(autouse=True)
 def _no_llm(monkeypatch: pytest.MonkeyPatch) -> None:
+    from app.llm import reset_rate_limiters
+
     monkeypatch.delenv("LLM_BASE_URL", raising=False)
+    monkeypatch.delenv("LLM_API_KEY", raising=False)
     monkeypatch.setenv("URGENT_SLA_BUSINESS_HOURS", "2")
+    reset_rate_limiters()
 
 
 @pytest.fixture

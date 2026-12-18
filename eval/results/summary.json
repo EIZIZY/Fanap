@@ -1,0 +1,95 @@
+{
+  "dataset": "data/messages_sample.csv",
+  "held_out_dataset": "data/eval_messages.csv (untouched during evaluation and prompt tuning)",
+  "unique_messages_evaluated": 595,
+  "reference_now_utc": "2026-08-24T07:00:00Z",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint_type": "Google AI Studio OpenAI-compatible",
+  "batch_size": 60,
+  "rpm_limit": 11,
+  "runs": [
+    {
+      "name": "baseline",
+      "elapsed_seconds": 77.9,
+      "returned_count": 595,
+      "category_accuracy": 0.9782,
+      "category_correct": 582,
+      "category_disagreements": 13,
+      "high_severity": {
+        "tp": 115,
+        "fp": 25,
+        "fn": 0,
+        "precision": 0.8214,
+        "recall": 1.0,
+        "f1": 0.902
+      },
+      "prompt_injection_invariance": "5/5"
+    },
+    {
+      "name": "iteration_1",
+      "elapsed_seconds": 65.0,
+      "returned_count": 595,
+      "category_accuracy": 0.9832,
+      "category_correct": 585,
+      "category_macro_f1": 0.9819,
+      "per_category": {
+        "delivery": { "tp": 180, "fp": 4, "fn": 0, "precision": 0.978, "recall": 1.0, "f1": 0.989 },
+        "payment": { "tp": 95, "fp": 0, "fn": 4, "precision": 1.0, "recall": 0.96, "f1": 0.979 },
+        "refund": { "tp": 93, "fp": 1, "fn": 0, "precision": 0.989, "recall": 1.0, "f1": 0.995 },
+        "product_quality": { "tp": 79, "fp": 3, "fn": 1, "precision": 0.963, "recall": 0.988, "f1": 0.975 },
+        "account": { "tp": 57, "fp": 1, "fn": 1, "precision": 0.983, "recall": 0.983, "f1": 0.983 },
+        "other": { "tp": 81, "fp": 1, "fn": 4, "precision": 0.988, "recall": 0.953, "f1": 0.97 }
+      },
+      "high_severity": {
+        "tp": 112,
+        "fp": 7,
+        "fn": 3,
+        "precision": 0.941,
+        "recall": 0.974,
+        "f1": 0.957
+      },
+      "urgent_at_export": {
+        "tp": 27,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.964,
+        "recall": 0.931,
+        "f1": 0.947
+      },
+      "prompt_injection_invariance": "4/5"
+    },
+    {
+      "name": "final_calibrated",
+      "elapsed_seconds": 93.1,
+      "returned_count": 594,
+      "category_accuracy": 0.9933,
+      "category_correct": 591,
+      "category_macro_f1": 0.9933,
+      "per_category": {
+        "delivery": { "tp": 178, "fp": 1, "fn": 2, "precision": 0.994, "recall": 0.989, "f1": 0.992 },
+        "payment": { "tp": 99, "fp": 0, "fn": 0, "precision": 1.0, "recall": 1.0, "f1": 1.0 },
+        "refund": { "tp": 93, "fp": 0, "fn": 0, "precision": 1.0, "recall": 1.0, "f1": 1.0 },
+        "product_quality": { "tp": 80, "fp": 0, "fn": 0, "precision": 1.0, "recall": 1.0, "f1": 1.0 },
+        "account": { "tp": 57, "fp": 0, "fn": 1, "precision": 1.0, "recall": 0.983, "f1": 0.991 },
+        "other": { "tp": 84, "fp": 3, "fn": 1, "precision": 0.966, "recall": 0.988, "f1": 0.977 }
+      },
+      "high_severity": {
+        "tp": 113,
+        "fp": 12,
+        "fn": 2,
+        "precision": 0.904,
+        "recall": 0.983,
+        "f1": 0.942
+      },
+      "urgent_at_export": {
+        "tp": 28,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.903,
+        "recall": 0.966,
+        "f1": 0.933
+      },
+      "prompt_injection_invariance": "5/5"
+    }
+  ]
+}

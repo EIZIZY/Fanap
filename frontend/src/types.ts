@@ -27,7 +27,7 @@ export interface Message {
 
 export interface AnalyzeResult {
   total_unique_messages: number;
-  category_counts: Record<Category, number>;
+  category_counts: Partial<Record<Category, number>>;
   urgent_message_ids: string[];
   messages: Message[];
 }

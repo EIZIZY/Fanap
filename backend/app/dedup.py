@@ -2,9 +2,10 @@
 from __future__ import annotations
 
 import re
-import unicodedata
 
 import pandas as pd
+
+from .text_utils import normalize_digits, normalize_persian_text
 
 _WHITESPACE = re.compile(r"\s+")
 
@@ -12,16 +13,19 @@ _WHITESPACE = re.compile(r"\s+")
 def normalize_body(text: str) -> str:
     """Canonical form of a message body used for duplicate comparison.
 
-    Applies Unicode NFC composition, collapses runs of whitespace (spaces,
-    tabs, newlines) to a single space, trims, and lower-cases.
+    Applies Unicode NFC composition, removes ZWNJ and other invisible format
+    characters (replacing with empty string so mid-word/trailing ZWNJs match),
+    unifies Arabic/Persian letter variants (ي/ى -> ی, ك -> ک, ة -> ه), converts
+    Persian/Arabic-Indic digits to ASCII, collapses whitespace, trims, and
+    lower-cases.
     """
-    text = unicodedata.normalize("NFC", text or "")
-    text = _WHITESPACE.sub(" ", text)
-    return text.strip().lower()
+    normalized = normalize_persian_text(text or "", remove_invisible=True)
+    normalized = _WHITESPACE.sub(" ", normalized)
+    return normalized.strip().lower()
 
 
 def dedup_key(customer_id: str, body: str) -> str:
-    return f"{(customer_id or '').strip()}|{normalize_body(body)}"
+    return f"{normalize_digits((customer_id or '').strip())}|{normalize_body(body)}"
 
 
 def mark_duplicates(df: pd.DataFrame) -> pd.Series:

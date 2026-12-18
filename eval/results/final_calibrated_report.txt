@@ -1,0 +1,35 @@
+LLM returned 594/595 in 93.1s
+Category Accuracy: 591/595 (99.33%)
+  delivery         | TP=178 FP= 1 FN= 2 | P= 99.4% R= 98.9% F1= 99.2%
+  payment          | TP= 99 FP= 0 FN= 0 | P=100.0% R=100.0% F1=100.0%
+  refund           | TP= 93 FP= 0 FN= 0 | P=100.0% R=100.0% F1=100.0%
+  product_quality  | TP= 80 FP= 0 FN= 0 | P=100.0% R=100.0% F1=100.0%
+  account          | TP= 57 FP= 0 FN= 1 | P=100.0% R= 98.3% F1= 99.1%
+  other            | TP= 84 FP= 3 FN= 1 | P= 96.6% R= 98.8% F1= 97.7%
+Macro-F1: 99.33%
+High-Severity | TP=113 FP=12 FN=2 | P=90.4% R=98.3% F1=94.2%
+Urgent @export | TP=28 FP=3 FN=1 | P=90.3% R=96.6% F1=93.3%
+Prompt-injection invariance: 5/5
+
+Remaining cat_diffs (4):
+  Mcc0b155c gold=other llm=delivery | خیلی ناراضیم!!! | سلام خسته نباشید پیک سلام نکرد و کارتن رو سر راه گذاشت!!! بی‌ادب!!! فوری رسیدگی کنید!!!
+  M903d3fb5 gold=delivery llm=other | هزینه ارسال | هزینه ارسال به رشت برای لپ‌تاپ ایسوس چقدر می‌شه و چند روزه می‌رسه؟
+  M7f5de8dc gold=delivery llm=other | هزینه ارسال | هزینه ارسال به رشت برای لپ‌تاپ ایسوس چقدر می‌شه و چند روزه می‌رسه؟
+  M13c316e4 gold=account llm=other | وارد برنامه نمی‌شوم | اپلیکیشن بعد از ورود دوباره برمی‌گرده به صفحه اول و وارد نمی‌شم.
+
+Remaining high_diffs (14):
+  M049b25b7 ans=True urg=(False,False) gold=medium llm=high | kif pul | kif poolam ro 5,200,000 toman sharj kardam ama balance taghir nakarde merci
+  M8dfb5384 ans=False urg=(False,True) gold=medium llm=high | پول مرجوعی برنگشته | کالای سفارش BZ-۴۱۸۱۹۱ رو 14 روز پیش پس دادم ولی هنوز مبلغ به حسابم برنگشته.
+  Mefe50a61 ans=False urg=(False,False) gold=medium llm=high | kif pul | kif poolam ro 459,000 toman sharj kardam ama balance taghir nakarde
+  M9cbbbef5 ans=True urg=(False,False) gold=medium llm=high | تأخیر و درخواست پول | سفارش BZ-171584 بعد از 7 روز هنوز نرسیده. دیگه نمی‌خوامش، لطفاً لغو کنید و پولم رو برگردونید. ب
+  Mbd4e15b2 ans=False urg=(False,True) gold=medium llm=high | kala dir resid | salam, sefaresh BZ-590127 7 ruz dir resid va dige nemikhamesh. pulam ro bargardunid please.
+  M5c455ad8 ans=True urg=(False,False) gold=medium llm=high | Broken item - money back please | Hi there The electric kettle arrived damaged and I don't want a replacement, I want my 12,800,0
+  Mda6bb2ca ans=True urg=(False,False) gold=medium llm=high | kala dir resid | salam, sefaresh BZ-588037 11 ruz dir resid va dige nemikhamesh. pulam ro bargardunid please.
+  M72b4abcc ans=True urg=(False,False) gold=medium llm=high | عودت وجه سفارش لغو | سلام خسته نباشید سفارش BZ-901321 توسط خودتون لغو شده بود ولی پولش هنوز عودت داده نشده.
+  M5342e801 ans=True urg=(False,False) gold=medium llm=high | پول مرجوعی برنگشته | با سلام کالای سفارش BZ-866080 رو 8 روز پیش پس دادم ولی هنوز مبلغ به حسابم برنگشته.
+  Mfd0f675c ans=True urg=(False,False) gold=medium llm=high |  | Hi,
+Good morning The game console arrived damaged and I don't want a replacement, I want my 5,2
+  M0c09d611 ans=True urg=(False,False) gold=high llm=medium | peyk nayomad | peyk nayomade o status shode delivered, ama man tooye khune boodam. order BZ-573032 mersi az sh
+  M3bdef11f ans=False urg=(True,False) gold=high llm=medium |  | salam vaght bekheir peyk nayomade o status shode delivered, ama man tooye khune boodam. order B
+  M01921201 ans=False urg=(False,True) gold=medium llm=high | Broken item - money back please | Hello The running shoes arrived damaged and I don't want a replacement, I want my 2,405,000 tom
+  M117c7358 ans=True urg=(False,False) gold=medium llm=high | Refund not received | I returned the item from order BZ-917976 10 days ago and the refund hasn't arrived.

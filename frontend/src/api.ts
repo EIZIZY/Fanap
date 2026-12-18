@@ -6,7 +6,7 @@ export async function analyze(file: File, now?: string): Promise<AnalyzeResult> 
   const qs = now ? `?now=${encodeURIComponent(now)}` : '';
   const res = await fetch(`/api/analyze${qs}`, { method: 'POST', body: form });
   if (!res.ok) {
-    throw new Error(`Analyze failed (${res.status}): ${await res.text()}`);
+    throw new Error(`خطا در تحلیل فایل (${res.status}): ${await res.text()}`);
   }
   return res.json();
 }
@@ -23,7 +23,7 @@ export async function requestDraft(m: {
     body: JSON.stringify(m),
   });
   if (!res.ok) {
-    throw new Error(`Draft failed (${res.status})`);
+    throw new Error(`خطا در دریافت پیش‌نویس (${res.status})`);
   }
   return res.json();
 }
