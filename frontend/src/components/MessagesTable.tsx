@@ -143,7 +143,7 @@ export default function MessagesTable({
             <input
               id={searchId}
               type="search"
-              dir="auto"
+              dir="rtl"
               className="search-input"
               placeholder="جستجو در پیام، سفارش یا شناسه…"
               value={query}

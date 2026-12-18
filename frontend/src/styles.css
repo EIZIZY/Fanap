@@ -1434,6 +1434,8 @@
 
   .search-input::placeholder {
     color: var(--ink-muted);
+    direction: rtl;
+    text-align: right;
   }
 
   .search-input:focus {
