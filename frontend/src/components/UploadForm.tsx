@@ -126,7 +126,7 @@ export default function UploadForm({
                 <span className="dropzone-label">
                   فایل CSV را اینجا رها کنید یا <span className="link-inline">انتخاب کنید</span>
                 </span>
-                <span className="dropzone-hint">حداکثر ۲۰ مگابایت · تقویم کاری تهران</span>
+                <span className="dropzone-hint">حداکثر ۲۰ مگابایت</span>
               </div>
             )}
           </label>
