@@ -181,7 +181,6 @@ export default function AttentionList({ items, resetKey, onNotify }: Props) {
         <div className="queue-bar">
           <div className="queue-heading-wrap">
             <h2 className="queue-title">صف نیازمند توجه</h2>
-            <span className="queue-hint">بیشترین تأخیر در بالا</span>
           </div>
 
           <div className="seg-control" role="group" aria-label="فیلتر صف نیازمند توجه">
